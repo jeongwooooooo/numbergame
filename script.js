@@ -33,6 +33,7 @@ const restartBtn = document.querySelector("#restartBtn");
 const modalRestartBtn = document.querySelector("#modalRestartBtn");
 const quitBtn = document.querySelector("#quitBtn");
 const clearRecordBtn = document.querySelector("#clearRecordBtn");
+const shareBtn = document.querySelector("#shareBtn");
 
 sounds.bgm.loop = true;
 sounds.bgm.volume = 0.22;
@@ -54,6 +55,52 @@ const state = {
   clearedLevels: 0,
   records: [],
 };
+
+function getBestScore() {
+  const recordBest = state.records.reduce((max, record) => Math.max(max, record.score), 0);
+  return Math.max(recordBest, state.score);
+}
+
+function getShareUrl() {
+  const isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+  if (isLocal) {
+    return "https://jeongwooooooo.github.io/numbergame/";
+  }
+  return window.location.href;
+}
+
+async function shareGame() {
+  const bestScore = getBestScore();
+  const shareUrl = getShareUrl();
+  const shareText = `내 최고점수 ${bestScore}점!\n큰 숫자부터 누르는 숫자게임 도전해봐!\n${shareUrl}`;
+
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: "숫자게임 도전장",
+        text: shareText,
+        url: shareUrl,
+      });
+      return;
+    } catch (error) {
+      if (error.name === "AbortError") {
+        return;
+      }
+    }
+  }
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try {
+      await navigator.clipboard.writeText(shareText);
+      alert("공유 문구가 복사되었습니다. 카카오톡/메시지에 붙여넣어 공유하세요.");
+      return;
+    } catch (error) {
+      // fallback to prompt below
+    }
+  }
+
+  window.prompt("아래 문구를 복사해 공유하세요.", shareText);
+}
 
 function setBoardPlaceholder(text) {
   boardEl.innerHTML = `<p class="board-placeholder">${text}</p>`;
@@ -277,6 +324,7 @@ function onNumberClick(event) {
     playSfx(sounds.correct);
     button.classList.add("correct");
     button.disabled = true;
+    state.score += 10;
     state.targetCursor += 1;
     updateStatus();
 
@@ -337,6 +385,7 @@ clearRecordBtn.addEventListener("click", () => {
   localStorage.removeItem(RECORD_KEY);
   renderRecords();
 });
+shareBtn.addEventListener("click", shareGame);
 
 loadRecords();
 renderRecords();
