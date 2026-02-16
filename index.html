@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>숫자게임 | 큰 숫자부터 클릭</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Space+Grotesk:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <p class="eyebrow">NUMBER GAME</p>
+        <h1>큰 숫자부터 터치!</h1>
+        <p class="subtitle">1부터 100 사이 숫자를 큰 순서대로 빠르게 눌러 보세요.</p>
+      </header>
+
+      <section class="status-panel">
+        <div class="status-item">
+          <span>레벨</span>
+          <strong id="levelText">-</strong>
+        </div>
+        <div class="status-item">
+          <span>남은 시간</span>
+          <strong id="timeText">-</strong>
+        </div>
+        <div class="status-item">
+          <span>점수</span>
+          <strong id="scoreText">0</strong>
+        </div>
+      </section>
+
+      <section class="actions">
+        <button id="startBtn" class="primary-btn" type="button">게임 시작</button>
+        <button id="restartBtn" class="ghost-btn" type="button">처음부터 재시작</button>
+      </section>
+
+      <section class="board-wrap">
+        <div id="board" class="board" aria-live="polite"></div>
+      </section>
+
+      <section class="records">
+        <div class="records-header">
+          <h2>나의 기록</h2>
+          <button id="clearRecordBtn" class="tiny-btn" type="button">기록 초기화</button>
+        </div>
+        <ol id="recordList" class="record-list"></ol>
+      </section>
+
+      <footer class="credits">
+        <p>Made by. 조정우</p>
+        <a href="https://github.com/jeongwooooooo" target="_blank" rel="noopener noreferrer">
+          github.com/jeongwooooooo
+        </a>
+      </footer>
+    </main>
+
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-card">
+        <h2 id="modalTitle">게임 종료</h2>
+        <p id="modalMessage"></p>
+        <div class="modal-score">
+          <span>최종 점수</span>
+          <strong id="modalScore">0점</strong>
+        </div>
+        <div class="modal-actions">
+          <button id="quitBtn" class="ghost-btn" type="button">종료</button>
+          <button id="modalRestartBtn" class="primary-btn" type="button">재시작</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
